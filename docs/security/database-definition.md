@@ -34,6 +34,7 @@
 | `time_entries` | זמני עבודה על משימות | רגיל |
 | `calendar_connections` | טוקן הגישה ל-Google, מוצפן (AES-256-GCM) | סוד. נקרא רק בשרת |
 | `job_runs` | לוג הרצות סנכרון: זמן, תוצאה, הודעת שגיאה | טכני. נמחק אחרי 30 יום |
+| `email_task_imports` | מזהה המייל ב-Gmail, זמן קבלה, והמשימה שנוצרה ממנו. גוף המייל עצמו נשמר רק בתיאור המשימה | טכני. קריאה בלבד מ-Gmail, ורק מהשולחים ב-`TASK_EMAIL_SENDERS` |
 
 תצוגות (views): `calendar_connection_status`, `client_monthly_hours` ו-`task_time_summary`. הן מסכמות את הטבלאות שלמעלה, בלי מידע נוסף.
 
@@ -54,7 +55,7 @@
 
 | ספק | מה עובר | מדינה | בסיס | מצב |
 |---|---|---|---|---|
-| Google (Calendar API) | פגישות: כותרת, זמנים, מקום, הערות, מוזמנים | ארה"ב ואחרות | Workspace: ‏[Cloud Data Processing Addendum](https://workspace.google.com/terms/dpa_terms.html). ‏Gmail פרטי: אין DPA, רק תנאי השימוש | **פתוח:** Workspace או Gmail |
+| Google (Calendar API, ‏Gmail API לקריאה בלבד) | פגישות: כותרת, זמנים, מקום, הערות, מוזמנים. מ-Gmail נקראים רק מיילי "משימה חדשה" מהשולחים המורשים | ארה"ב ואחרות | Workspace: ‏[Cloud Data Processing Addendum](https://workspace.google.com/terms/dpa_terms.html). ‏Gmail פרטי: אין DPA, רק תנאי השימוש | **פתוח:** Workspace או Gmail |
 | Resend (מייל התראה) | מייל התראה על כשל סנכרון, לבעלת העסק בלבד | ארה"ב | [DPA](https://resend.com/legal/dpa) | פעיל רק כשמוגדר המפתח |
 | GitHub | קוד המערכת, וגיבוי מוצפן של ה-DB (אחרי E3) | ארה"ב | [Data Protection Agreement](https://github.com/customer-terms) | **פתוח:** לוודא שהריפו פרטי |
 | Supabase (אחרי E3) | כל המאגר | אזור EU (פרנקפורט) | [DPA](https://supabase.com/legal/dpa) | עתידי |
@@ -109,3 +110,4 @@
 | תאריך | שינוי |
 |---|---|
 | 24.11.2026 | גרסה ראשונה, אחרי בדיקות E6/E7 |
+| 29.11.2026 | משימות ממייל: הרשאת `gmail.readonly` וטבלת `email_task_imports` |

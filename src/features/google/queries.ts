@@ -32,3 +32,16 @@ export async function listGoogleCalendars(
     return { error: e instanceof Error ? e.message : "לא הצלחנו לטעון את היומנים" };
   }
 }
+
+// כמה משימות נוצרו ממייל (וירטואל מייל)
+export async function countEmailTasks(): Promise<number> {
+  const supabase = await createClient();
+  const { count, error } = await supabase
+    .from("email_task_imports")
+    .select("id", { count: "exact", head: true })
+    .not("task_id", "is", null);
+  if (error) throw error;
+  return count ?? 0;
+}
+
+export { emailTasksConfigured } from "@/lib/google/email-import";

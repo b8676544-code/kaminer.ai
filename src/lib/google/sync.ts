@@ -15,6 +15,7 @@ import {
 } from "./mapping";
 import { GoogleAuthRevokedError, refreshAccessToken } from "./oauth";
 import { sendEmail } from "@/lib/email/send";
+import { importEmailTasks } from "./email-import";
 import { ALERT_AFTER_FAILURES, nextHealth, throttleMs, type SyncTrigger } from "./sync-health";
 
 // מנוע הסנכרון הדו־כיווני. רץ עם service role (עוקף RLS), ולכן כל שאילתה כאן
@@ -51,7 +52,7 @@ export async function syncCalendar(
   const { data: conn } = await admin
     .from("calendar_connections")
     .select(
-      "calendar_id, calendar_selected_at, refresh_token, sync_token, last_sync_attempt_at, consecutive_failures, failure_alert_sent_at",
+      "calendar_id, calendar_selected_at, refresh_token, sync_token, last_sync_attempt_at, consecutive_failures, failure_alert_sent_at, email_checked_at",
     )
     .eq("user_id", userId)
     .maybeSingle();
@@ -89,6 +90,7 @@ type Connection = {
   sync_token: string | null;
   consecutive_failures: number;
   failure_alert_sent_at: string | null;
+  email_checked_at: string | null;
 };
 
 async function runLocked(admin: Admin, userId: string, conn: Connection): Promise<SyncResult> {
@@ -98,6 +100,8 @@ async function runLocked(admin: Admin, userId: string, conn: Connection): Promis
 
     const pulled = await pull(ctx, conn.sync_token);
     const pushed = await push(ctx);
+    // משימות ממייל (וירטואל מייל). שגיאה כאן נשמרת בנפרד ולא מפילה את סנכרון היומן
+    const imported = await importEmailTasks(admin, userId, accessToken, conn.email_checked_at);
 
     await admin
       .from("calendar_connections")
@@ -111,7 +115,7 @@ async function runLocked(admin: Admin, userId: string, conn: Connection): Promis
 
     return {
       status: "ok",
-      changed: pulled.changed + pushed.changed,
+      changed: pulled.changed + pushed.changed + imported,
       warning: pushed.errors.length ? pushed.errors[0] : undefined,
     };
   } catch (e) {

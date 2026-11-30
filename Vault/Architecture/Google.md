@@ -21,7 +21,7 @@ tags:
 
 <!-- auto:start -->
 ## קבצים (מתעדכן אוטומטית)
-_עודכן: 25.11.2026 · 14 קבצים. לא לערוך ידנית בין הסימונים._
+_עודכן: 29.11.2026 · 17 קבצים. לא לערוך ידנית בין הסימונים._
 
 | קובץ | מה יש בו |
 |---|---|
@@ -29,11 +29,14 @@ _עודכן: 25.11.2026 · 14 קבצים. לא לערוך ידנית בין הס
 | `src/features/google/auto-sync.tsx` | GoogleAutoSync |
 | `src/features/google/google-forms.tsx` | SelectCalendarForm, DisconnectButton |
 | `src/features/google/google-settings-card.tsx` | GoogleSettingsCard, SyncErrorBanner |
-| `src/features/google/queries.ts` | getGoogleConnection, GoogleConnection, googleConfigured, listGoogleCalendars |
+| `src/features/google/queries.ts` | getGoogleConnection, GoogleConnection, googleConfigured, listGoogleCalendars, countEmailTasks, emailTasksConfigured |
 | `src/features/google/sync-health-banner.tsx` | SyncHealthBanner |
 | `src/features/google/sync-now-button.tsx` | SyncNowButton |
 | `src/lib/google/calendar.ts` | GoogleApiError, CalendarOption, listCalendars, listEvents, NotifyOpts, insertEvent, patchEvent, deleteEvent |
 | `src/lib/google/crypto.ts` | parseEncryptionKey, getEncryptionKey, encryptToken, decryptToken |
+| `src/lib/google/email-import.ts` | emailTasksConfigured, gmailSearchQuery, importEmailTasks |
+| `src/lib/google/email-task.ts` | TITLE_MAX, BODY_MAX, GmailPart, EmailTaskCategory, parseTaskSubject, headerValue, senderAddress, parseAllowedSenders, htmlToText, extractBody, isVirtualMailMessage, stripVirtualMailSignature, emailToTask |
+| `src/lib/google/gmail.ts` | searchMessageIds, GmailMessage, getMessage |
 | `src/lib/google/mapping.ts` | UNTITLED, GoogleEvent, MeetingFromGoogle, SyncedMeetingFields, GoogleEventBody, googleEventToMeeting, managesAttendees, meetingToGoogleEvent, TaskTimeUpdate, taskTimeFromGoogle, meetingIdToEventId, resolveConflict |
 | `src/lib/google/oauth-state.ts` | OAUTH_STATE_COOKIE, createOAuthState, isValidOAuthState |
 | `src/lib/google/oauth.ts` | GOOGLE_SCOPES, GoogleAuthRevokedError, isGoogleConfigured, googleRedirectUri, buildAuthUrl, exchangeCode, refreshAccessToken, revokeToken, emailFromIdToken |

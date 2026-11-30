@@ -1,15 +1,23 @@
-import { AlertTriangleIcon, CalendarCheckIcon } from "lucide-react";
+import { AlertTriangleIcon, CalendarCheckIcon, MailIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatDate, isoToJerusalem } from "@/features/shared/format";
 import { getCurrentUser } from "@/lib/auth";
 import { DisconnectButton, SelectCalendarForm } from "./google-forms";
-import { getGoogleConnection, googleConfigured, listGoogleCalendars } from "./queries";
+import {
+  countEmailTasks,
+  emailTasksConfigured,
+  getGoogleConnection,
+  googleConfigured,
+  listGoogleCalendars,
+  type GoogleConnection,
+} from "./queries";
 import { SyncNowButton } from "./sync-now-button";
 
 const RESULT_MESSAGES: Record<string, { text: string; error?: boolean }> = {
   connected: { text: "החשבון חובר. נשאר לבחור יומן." },
+  reconnected: { text: "החשבון חובר מחדש. היומן שנבחר נשמר." },
   denied: { text: "החיבור בוטל במסך של Google.", error: true },
   invalid_state: { text: "החיבור נכשל בבדיקת אבטחה. אפשר לנסות שוב.", error: true },
   no_refresh_token: { text: "Google לא החזיר הרשאה קבועה. אפשר לנסות שוב.", error: true },
@@ -79,6 +87,7 @@ export async function GoogleSettingsCard({ result }: { result?: string }) {
               <dd>{formatDateTime(connection.last_synced_at)}</dd>
             </dl>
             {connection.last_sync_error && <SyncErrorBanner error={connection.last_sync_error} />}
+            <EmailTasksStatus connection={connection} />
             <div className="flex flex-wrap gap-2">
               <SyncNowButton />
               <DisconnectButton />
@@ -87,6 +96,49 @@ export async function GoogleSettingsCard({ result }: { result?: string }) {
         )}
       </CardContent>
     </Card>
+  );
+}
+
+// משימות ממייל: הודעות מוירטואל מייל עם הנושא "הוספת משימה עסקית / אישית"
+async function EmailTasksStatus({ connection }: { connection: GoogleConnection }) {
+  const configured = emailTasksConfigured();
+  const count = configured ? await countEmailTasks() : 0;
+  return (
+    <div className="grid gap-2 rounded-lg border p-3 text-sm">
+      <p className="flex items-center gap-2 font-medium">
+        <MailIcon className="size-4" aria-hidden />
+        משימות ממייל
+      </p>
+      {!configured ? (
+        <p className="text-muted-foreground">
+          כבוי. כדי להפעיל, יש להוסיף ל-.env את TASK_EMAIL_SENDERS עם הכתובת שוירטואל מייל שולח ממנה, ולהפעיל מחדש את
+          המערכת.
+        </p>
+      ) : (
+        <>
+          <p className="text-muted-foreground">
+            הודעה מוירטואל מייל עם הנושא &quot;הוספת משימה עסקית&quot; או &quot;הוספת משימה אישית&quot; הופכת למשימה בכל סנכרון.
+          </p>
+          <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+            <dt className="text-muted-foreground">בדיקה אחרונה</dt>
+            <dd>{formatDateTime(connection.email_checked_at)}</dd>
+            <dt className="text-muted-foreground">נוצרו</dt>
+            <dd>{count} משימות</dd>
+          </dl>
+          {connection.email_error && (
+            <>
+              <SyncErrorBanner error={connection.email_error} />
+              <div>
+                {/* חיבור מחדש לאותו חשבון שומר את היומן שנבחר */}
+                <Button asChild variant="outline" size="sm">
+                  <a href="/api/google/oauth">חיבור מחדש ל-Google</a>
+                </Button>
+              </div>
+            </>
+          )}
+        </>
+      )}
+    </div>
   );
 }
 

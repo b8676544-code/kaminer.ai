@@ -10,6 +10,8 @@ export const GOOGLE_SCOPES = [
   "email",
   "https://www.googleapis.com/auth/calendar.events",
   "https://www.googleapis.com/auth/calendar.calendarlist.readonly",
+  // משימות ממייל: קריאה בלבד. חיבור קיים צריך התחברות מחדש כדי לאשר
+  "https://www.googleapis.com/auth/gmail.readonly",
 ];
 
 // ה-refresh token בוטל או פג (invalid_grant): צריך להתחבר מחדש

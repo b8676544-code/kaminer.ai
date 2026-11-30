@@ -25,14 +25,14 @@ export type Database = {
           Tables: {
             "calendar_connections": {
                   Row: {
-                    "calendar_id": string,"calendar_name": string | null,"calendar_selected_at": string | null,"consecutive_failures": number,"created_at": string,"failure_alert_sent_at": string | null,"google_email": string | null,"id": string,"last_sync_attempt_at": string | null,"last_sync_error": string | null,"last_synced_at": string | null,"refresh_token": string,"sync_lock_until": string | null,"sync_token": string | null,"updated_at": string,"user_id": string
+                    "calendar_id": string,"calendar_name": string | null,"calendar_selected_at": string | null,"consecutive_failures": number,"created_at": string,"email_checked_at": string | null,"email_error": string | null,"failure_alert_sent_at": string | null,"google_email": string | null,"id": string,"last_sync_attempt_at": string | null,"last_sync_error": string | null,"last_synced_at": string | null,"refresh_token": string,"sync_lock_until": string | null,"sync_token": string | null,"updated_at": string,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "calendar_id"?: string,"calendar_name"?: string | null,"calendar_selected_at"?: string | null,"consecutive_failures"?: number,"created_at"?: string,"failure_alert_sent_at"?: string | null,"google_email"?: string | null,"id"?: string,"last_sync_attempt_at"?: string | null,"last_sync_error"?: string | null,"last_synced_at"?: string | null,"refresh_token": string,"sync_lock_until"?: string | null,"sync_token"?: string | null,"updated_at"?: string,"user_id": string
+                    "calendar_id"?: string,"calendar_name"?: string | null,"calendar_selected_at"?: string | null,"consecutive_failures"?: number,"created_at"?: string,"email_checked_at"?: string | null,"email_error"?: string | null,"failure_alert_sent_at"?: string | null,"google_email"?: string | null,"id"?: string,"last_sync_attempt_at"?: string | null,"last_sync_error"?: string | null,"last_synced_at"?: string | null,"refresh_token": string,"sync_lock_until"?: string | null,"sync_token"?: string | null,"updated_at"?: string,"user_id": string
                   }
                   Update: {
-                    "calendar_id"?: string,"calendar_name"?: string | null,"calendar_selected_at"?: string | null,"consecutive_failures"?: number,"created_at"?: string,"failure_alert_sent_at"?: string | null,"google_email"?: string | null,"id"?: string,"last_sync_attempt_at"?: string | null,"last_sync_error"?: string | null,"last_synced_at"?: string | null,"refresh_token"?: string,"sync_lock_until"?: string | null,"sync_token"?: string | null,"updated_at"?: string,"user_id"?: string
+                    "calendar_id"?: string,"calendar_name"?: string | null,"calendar_selected_at"?: string | null,"consecutive_failures"?: number,"created_at"?: string,"email_checked_at"?: string | null,"email_error"?: string | null,"failure_alert_sent_at"?: string | null,"google_email"?: string | null,"id"?: string,"last_sync_attempt_at"?: string | null,"last_sync_error"?: string | null,"last_synced_at"?: string | null,"refresh_token"?: string,"sync_lock_until"?: string | null,"sync_token"?: string | null,"updated_at"?: string,"user_id"?: string
                   }
                   Relationships: [
                     {
@@ -86,6 +86,38 @@ isOneToOne: false
       columns: ["owner_id"]
 isOneToOne: false
       referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"email_task_imports": {
+                  Row: {
+                    "created_at": string,"gmail_message_id": string,"id": string,"owner_id": string,"received_at": string | null,"task_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"gmail_message_id": string,"id"?: string,"owner_id"?: string,"received_at"?: string | null,"task_id"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"gmail_message_id"?: string,"id"?: string,"owner_id"?: string,"received_at"?: string | null,"task_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "email_task_imports_owner_id_fkey"
+      columns: ["owner_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "email_task_imports_task_id_fkey"
+      columns: ["task_id"]
+isOneToOne: false
+      referencedRelation: "task_time_summary"
+      referencedColumns: ["task_id"]
+    },{
+      foreignKeyName: "email_task_imports_task_id_fkey"
+      columns: ["task_id"]
+isOneToOne: false
+      referencedRelation: "tasks"
       referencedColumns: ["id"]
     }
                   ]
@@ -378,14 +410,14 @@ isOneToOne: false
           Views: {
             "calendar_connection_status": {
                   Row: {
-                    "calendar_id": string,"calendar_name": string | null,"calendar_selected_at": string | null,"consecutive_failures": number,"created_at": string,"google_email": string | null,"last_sync_attempt_at": string | null,"last_sync_error": string | null,"last_synced_at": string | null,"user_id": string
+                    "calendar_id": string,"calendar_name": string | null,"calendar_selected_at": string | null,"consecutive_failures": number,"created_at": string,"email_checked_at": string | null,"email_error": string | null,"google_email": string | null,"last_sync_attempt_at": string | null,"last_sync_error": string | null,"last_synced_at": string | null,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                           "calendar_id"?: string | null,"calendar_name"?: string | null,"calendar_selected_at"?: string | null,"consecutive_failures"?: number | null,"created_at"?: string | null,"google_email"?: string | null,"last_sync_attempt_at"?: string | null,"last_sync_error"?: string | null,"last_synced_at"?: string | null,"user_id"?: string | null
+                           "calendar_id"?: string | null,"calendar_name"?: string | null,"calendar_selected_at"?: string | null,"consecutive_failures"?: number | null,"created_at"?: string | null,"email_checked_at"?: string | null,"email_error"?: string | null,"google_email"?: string | null,"last_sync_attempt_at"?: string | null,"last_sync_error"?: string | null,"last_synced_at"?: string | null,"user_id"?: string | null
                          }
                         Update: {
-                           "calendar_id"?: string | null,"calendar_name"?: string | null,"calendar_selected_at"?: string | null,"consecutive_failures"?: number | null,"created_at"?: string | null,"google_email"?: string | null,"last_sync_attempt_at"?: string | null,"last_sync_error"?: string | null,"last_synced_at"?: string | null,"user_id"?: string | null
+                           "calendar_id"?: string | null,"calendar_name"?: string | null,"calendar_selected_at"?: string | null,"consecutive_failures"?: number | null,"created_at"?: string | null,"email_checked_at"?: string | null,"email_error"?: string | null,"google_email"?: string | null,"last_sync_attempt_at"?: string | null,"last_sync_error"?: string | null,"last_synced_at"?: string | null,"user_id"?: string | null
                          }
                         Relationships: [
                     {
